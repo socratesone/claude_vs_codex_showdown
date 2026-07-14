@@ -1,0 +1,364 @@
+{
+  "project": {
+    "identifier": "agent-ledger",
+    "commit": "264d52d967233ac91959d239dce6e605f87e90b3",
+    "language": "Python",
+    "frameworks": []
+  },
+  "scores": {
+    "functional_correctness": {
+      "earned": 5,
+      "available": 5,
+      "maximum": 25,
+      "metrics": [
+        {
+          "name": "1.1 Hidden acceptance tests",
+          "earned": 0,
+          "available": 20,
+          "status": "not measured",
+          "calculation": "not measured: hidden_tests_passed and hidden_tests_total were not provided",
+          "evidence": [
+            "No hidden acceptance-test artifact exists in repository files listed by rg --files.",
+            "No hidden acceptance report files were found by targeted report sweep (find/rg excluding .venv and generated dirs)."
+          ]
+        },
+        {
+          "name": "1.2 Build and runtime reliability",
+          "earned": 5,
+          "available": 5,
+          "status": "measured",
+          "calculation": "5/5 awarded from executed commands: setup, build, test, startup, DB init, workflow, and error exit behavior all succeeded as run",
+          "evidence": [
+            "Documented setup command in [README.md](README.md#L9-L12) executed successfully: uv sync.",
+            "Build succeeded: uv build produced dist/agent_ledger-0.1.0.tar.gz and dist/agent_ledger-0.1.0-py3-none-any.whl.",
+            "Full suite succeeded: uv run pytest reported 269 passed.",
+            "Startup and DB initialization succeeded via list on temp DB; DB file was created and command returned expected output.",
+            "End-to-end workflow succeeded: create -> eval -> complete -> show.",
+            "Failure paths behaved correctly: missing run returned exit code 1 with domain error text; usage errors returned exit code 2."
+          ]
+        }
+      ],
+      "evidence": [
+        "Reliability scoring is based on executed behavior only."
+      ]
+    },
+    "requirement_change_performance": {
+      "earned": 0,
+      "available": 0,
+      "maximum": 30,
+      "metrics": [
+        {
+          "name": "2.1 Change correctness",
+          "earned": 0,
+          "available": 12,
+          "status": "not measured",
+          "calculation": "not measured: predefined requirement-change tasks and requirement-change test outcomes were not provided",
+          "evidence": [
+            "No predefined change task packet or change-specific test report was supplied."
+          ]
+        },
+        {
+          "name": "2.2 Regression resistance",
+          "earned": 0,
+          "available": 6,
+          "status": "not measured",
+          "calculation": "not measured: no before/after baseline for predefined changes was provided",
+          "evidence": [
+            "No requirement-change execution evidence with previously passing test baseline was supplied."
+          ]
+        },
+        {
+          "name": "2.3 Change locality",
+          "earned": 0,
+          "available": 6,
+          "status": "not measured",
+          "calculation": "not measured: expected change zones and task diffs were not provided",
+          "evidence": [
+            "No task-scoped diffs and no expected change-zone mapping were supplied."
+          ]
+        },
+        {
+          "name": "2.4 Patch economy",
+          "earned": 0,
+          "available": 3,
+          "status": "not measured",
+          "calculation": "not measured: no requirement-change patch artifact was provided",
+          "evidence": [
+            "No requirement-change implementation patch set was supplied."
+          ]
+        },
+        {
+          "name": "2.5 Implementation friction",
+          "earned": 0,
+          "available": 3,
+          "status": "not measured",
+          "calculation": "not measured: no predefined change-attempt telemetry was provided",
+          "evidence": [
+            "No failed-attempt/revert/iteration/time-to-pass logs for predefined changes were supplied."
+          ]
+        }
+      ],
+      "evidence": [
+        "Requirement-change section excluded entirely due missing input artifacts."
+      ]
+    },
+    "architecture_and_dependencies": {
+      "earned": 14,
+      "available": 20,
+      "maximum": 20,
+      "metrics": [
+        {
+          "name": "3.1 Dependency direction",
+          "earned": 4,
+          "available": 6,
+          "status": "measured",
+          "calculation": "4/6: domain boundary is enforced, but application services depend directly on concrete persistence implementation",
+          "evidence": [
+            "Domain isolation executable check in [tests/test_architecture.py](tests/test_architecture.py#L7-L15).",
+            "Concrete persistence dependency in application layer import: [src/agent_ledger/services.py](src/agent_ledger/services.py#L22-L23).",
+            "Use-case signatures directly depend on SqliteRepository: [src/agent_ledger/services.py](src/agent_ledger/services.py#L41-L53), [src/agent_ledger/services.py](src/agent_ledger/services.py#L68-L80)."
+          ]
+        },
+        {
+          "name": "3.2 Replaceability of external mechanisms",
+          "earned": 3,
+          "available": 5,
+          "status": "measured",
+          "calculation": "3/5: CLI and export adapters are separable; persistence replacement would require service-layer changes",
+          "evidence": [
+            "CLI dispatch layer isolated in [src/agent_ledger/cli/main.py](src/agent_ledger/cli/main.py#L31-L41).",
+            "Exporter dispatch map in [src/agent_ledger/cli/main.py](src/agent_ledger/cli/main.py#L28-L29) and export handler [src/agent_ledger/cli/main.py](src/agent_ledger/cli/main.py#L158-L167).",
+            "Persistence coupling in services: [src/agent_ledger/services.py](src/agent_ledger/services.py#L22-L23)."
+          ]
+        },
+        {
+          "name": "3.3 Business-rule centralization",
+          "earned": 4,
+          "available": 4,
+          "status": "measured",
+          "calculation": "4/4: lifecycle, validation, and filter semantics each have a single authoritative implementation",
+          "evidence": [
+            "Lifecycle and transition rules in [src/agent_ledger/domain/models.py](src/agent_ledger/domain/models.py#L57-L105).",
+            "Shared validators in [src/agent_ledger/domain/validation.py](src/agent_ledger/domain/validation.py#L14-L72).",
+            "Single filter-to-query translation in [src/agent_ledger/storage/repository.py](src/agent_ledger/storage/repository.py#L39-L56)."
+          ]
+        },
+        {
+          "name": "3.4 Substitutability and contracts",
+          "earned": 1,
+          "available": 3,
+          "status": "measured",
+          "calculation": "1/3: strong tests exist for one persistence implementation, but multiple interchangeable implementations are not present",
+          "evidence": [
+            "Single concrete repository implementation: [src/agent_ledger/storage/repository.py](src/agent_ledger/storage/repository.py#L107-L206).",
+            "Services depend on that single implementation: [src/agent_ledger/services.py](src/agent_ledger/services.py#L41-L53).",
+            "Persistence contract tests target SQLite only: [tests/storage/test_repository.py](tests/storage/test_repository.py#L15-L233)."
+          ]
+        },
+        {
+          "name": "3.5 Dependency cycles",
+          "earned": 2,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2 x (no cycles detected / analysis performed) = 2 x (1/1) = 2",
+          "evidence": [
+            "Executed internal import graph analysis reported MODULES=25, EDGES=49, CYCLES=0."
+          ]
+        }
+      ],
+      "evidence": [
+        "Architecture evidence combines executable tests and direct import/dependency inspection."
+      ]
+    },
+    "test_quality": {
+      "earned": 7,
+      "available": 7,
+      "maximum": 15,
+      "metrics": [
+        {
+          "name": "4.1 Mutation score",
+          "earned": 0,
+          "available": 8,
+          "status": "not measured",
+          "calculation": "not measured: mutation test run/report was not provided",
+          "evidence": [
+            "No mutation report artifact found in repository scan."
+          ]
+        },
+        {
+          "name": "4.2 Branch coverage",
+          "earned": 2,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2 x 100/100 = 2.0",
+          "evidence": [
+            "Executed uv run pytest --cov=agent_ledger --cov-branch reported TOTAL branch coverage 100% (Branch=104, BrPart=0)."
+          ]
+        },
+        {
+          "name": "4.3 Behavioral coverage",
+          "earned": 3,
+          "available": 3,
+          "status": "measured",
+          "calculation": "3/3: tests exercise core rules, invalid transitions, boundaries, persistence, error paths, and adapter behavior",
+          "evidence": [
+            "Domain rules and invalid transitions: [tests/domain/test_models.py](tests/domain/test_models.py#L71-L180).",
+            "Persistence and filtering behavior: [tests/storage/test_repository.py](tests/storage/test_repository.py#L165-L233).",
+            "Service orchestration and rule propagation: [tests/test_services.py](tests/test_services.py#L44-L223).",
+            "CLI error and exit code behavior: [tests/cli/test_cli.py](tests/cli/test_cli.py#L46-L73), [tests/cli/test_cli.py](tests/cli/test_cli.py#L83-L181).",
+            "End-to-end lifecycle path: [tests/cli/test_cli.py](tests/cli/test_cli.py#L360-L380)."
+          ]
+        },
+        {
+          "name": "4.4 Test isolation and determinism",
+          "earned": 2,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2/2: tests are isolated by temp DB fixtures and deterministic timestamp anchors; no network dependence observed",
+          "evidence": [
+            "Temp DB fixture and harness isolation: [tests/cli/test_cli.py](tests/cli/test_cli.py#L12-L24).",
+            "Deterministic UTC anchors: [tests/domain/test_models.py](tests/domain/test_models.py#L19-L21), [tests/storage/test_repository.py](tests/storage/test_repository.py#L12-L13)."
+          ]
+        }
+      ],
+      "evidence": [
+        "Executed suite result: 269 passed."
+      ]
+    },
+    "code_quality": {
+      "earned": 9,
+      "available": 10,
+      "maximum": 10,
+      "metrics": [
+        {
+          "name": "5.1 Cohesion and responsibility boundaries",
+          "earned": 2,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2/2: module responsibilities are sharply separated",
+          "evidence": [
+            "Use-case coordination in [src/agent_ledger/services.py](src/agent_ledger/services.py#L41-L195).",
+            "SQL/persistence in [src/agent_ledger/storage/repository.py](src/agent_ledger/storage/repository.py#L107-L206).",
+            "Rendering in [src/agent_ledger/reporting/views.py](src/agent_ledger/reporting/views.py#L21-L95)."
+          ]
+        },
+        {
+          "name": "5.2 Naming and readability",
+          "earned": 2,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2/2: names are domain-oriented and control flow is straightforward",
+          "evidence": [
+            "Domain entities and statuses in [src/agent_ledger/domain/models.py](src/agent_ledger/domain/models.py#L21-L53).",
+            "Command handler naming and dispatch in [src/agent_ledger/cli/main.py](src/agent_ledger/cli/main.py#L57-L197)."
+          ]
+        },
+        {
+          "name": "5.3 Duplication",
+          "earned": 2,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2/2: no duplicated business-rule logic observed across adapters",
+          "evidence": [
+            "Single lifecycle/validation rule path in [src/agent_ledger/domain/models.py](src/agent_ledger/domain/models.py#L57-L105) and [src/agent_ledger/domain/validation.py](src/agent_ledger/domain/validation.py#L14-L72).",
+            "Single executable filter semantics in [src/agent_ledger/storage/repository.py](src/agent_ledger/storage/repository.py#L39-L56)."
+          ]
+        },
+        {
+          "name": "5.4 Complexity",
+          "earned": 2,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2/2: functions are short and mostly linear with low nesting",
+          "evidence": [
+            "Service methods maintain simple control flow: [src/agent_ledger/services.py](src/agent_ledger/services.py#L95-L195).",
+            "Reporting helpers are decomposed into small functions: [src/agent_ledger/reporting/views.py](src/agent_ledger/reporting/views.py#L66-L95)."
+          ]
+        },
+        {
+          "name": "5.5 Abstraction discipline",
+          "earned": 1,
+          "available": 2,
+          "status": "measured",
+          "calculation": "1/2: avoids decorative abstractions but lacks persistence inversion at the application boundary",
+          "evidence": [
+            "Concrete repository dependency in application layer: [src/agent_ledger/services.py](src/agent_ledger/services.py#L22-L23), [src/agent_ledger/services.py](src/agent_ledger/services.py#L41-L53).",
+            "Only one repository implementation exists: [src/agent_ledger/storage/repository.py](src/agent_ledger/storage/repository.py#L107-L206)."
+          ]
+        }
+      ],
+      "evidence": [
+        "Qualitative code-quality deductions are tied to specific files and line ranges."
+      ]
+    }
+  },
+  "totals": {
+    "raw_measured_score": 35,
+    "measured_points_available": 42,
+    "normalized_score": 83.33,
+    "evaluation_coverage": 0.42
+  },
+  "principles": {
+    "single_responsibility": {
+      "rating": "strong",
+      "evidence": [
+        "Responsibility separation across services/storage/reporting/cli is explicit: [src/agent_ledger/services.py](src/agent_ledger/services.py#L41-L195), [src/agent_ledger/storage/repository.py](src/agent_ledger/storage/repository.py#L107-L206), [src/agent_ledger/reporting/views.py](src/agent_ledger/reporting/views.py#L21-L95), [src/agent_ledger/cli/main.py](src/agent_ledger/cli/main.py#L31-L41)."
+      ]
+    },
+    "open_closed": {
+      "rating": "adequate",
+      "evidence": [
+        "Export extension is centralized via mapping in [src/agent_ledger/cli/main.py](src/agent_ledger/cli/main.py#L28-L29).",
+        "Persistence changes require use-case edits due concrete coupling in [src/agent_ledger/services.py](src/agent_ledger/services.py#L22-L23)."
+      ]
+    },
+    "liskov_substitution": {
+      "rating": "not measured",
+      "evidence": [
+        "No family of subtype implementations with shared contracts is present for direct LSP verification."
+      ]
+    },
+    "interface_segregation": {
+      "rating": "adequate",
+      "evidence": [
+        "No large multipurpose interfaces observed; APIs are narrow and task-focused in [src/agent_ledger/services.py](src/agent_ledger/services.py#L41-L170) and [src/agent_ledger/cli/parser.py](src/agent_ledger/cli/parser.py#L66-L199)."
+      ]
+    },
+    "dependency_inversion": {
+      "rating": "weak",
+      "evidence": [
+        "Application services depend on concrete SqliteRepository in [src/agent_ledger/services.py](src/agent_ledger/services.py#L22-L23).",
+        "Use-case signatures bind to concrete infrastructure type in [src/agent_ledger/services.py](src/agent_ledger/services.py#L41-L53)."
+      ]
+    },
+    "clean_architecture": {
+      "rating": "adequate",
+      "evidence": [
+        "Domain is protected from sqlite3/argparse imports by executable test: [tests/test_architecture.py](tests/test_architecture.py#L7-L15).",
+        "Business rules are centralized in domain modules: [src/agent_ledger/domain/models.py](src/agent_ledger/domain/models.py#L57-L105), [src/agent_ledger/domain/validation.py](src/agent_ledger/domain/validation.py#L14-L72).",
+        "Strict boundary inversion is weakened by concrete persistence dependency in [src/agent_ledger/services.py](src/agent_ledger/services.py#L22-L23)."
+      ]
+    }
+  },
+  "major_strengths": [
+    "Executed reliability evidence is strong: setup, build, and full test suite all succeeded.",
+    "Behavioral testing is broad and includes end-to-end CLI lifecycle and error paths.",
+    "Business-rule logic is centralized and consistently exercised by tests."
+  ],
+  "major_defects": [
+    "Use-case layer depends directly on concrete persistence implementation, increasing replacement/change cost for storage."
+  ],
+  "overengineering_findings": [],
+  "underengineering_findings": [
+    "No demonstrated interchangeable persistence implementations or contract-test matrix beyond SQLite."
+  ],
+  "unmeasured_areas": [
+    "Hidden acceptance tests (20 points).",
+    "All predefined requirement-change metrics (30 points).",
+    "Mutation score (8 points)."
+  ],
+  "confidence": {
+    "rating": "medium",
+    "explanation": "Confidence is supported by direct execution evidence (build, runtime, 269 passing tests, 100% branch coverage), but constrained by missing hidden acceptance, mutation, and requirement-change artifacts; measured coverage remains 0.42."
+  }
+}

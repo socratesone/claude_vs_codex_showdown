@@ -1,0 +1,367 @@
+{
+  "project": {
+    "identifier": "agent-run-ledger",
+    "commit": "",
+    "language": "Python",
+    "frameworks": [
+      "Click",
+      "SQLite"
+    ]
+  },
+  "scores": {
+    "functional_correctness": {
+      "earned": 5.0,
+      "available": 25,
+      "maximum": 25,
+      "metrics": [
+        {
+          "name": "1.1 Hidden acceptance tests",
+          "earned": 0,
+          "available": 20,
+          "status": "not measured",
+          "calculation": "not measured; hidden_tests_passed and hidden_tests_total were not provided",
+          "evidence": [
+            "No hidden acceptance test report/artifact was supplied in the repository."
+          ]
+        },
+        {
+          "name": "1.2 Build and runtime reliability",
+          "earned": 5.0,
+          "available": 5,
+          "status": "measured",
+          "calculation": "5.0/5.0; install, lint, type-check, tests, build, documented commands, and negative-path exit behavior were executed and passed",
+          "evidence": [
+            "Documented development commands in [README.md](README.md#L69-L78) were executed and passed.",
+            "Quick-start flow in [README.md](README.md#L23-L50) was executed end-to-end against a fresh SQLite database and produced expected outputs.",
+            "Documented input constraints in [README.md](README.md#L53-L55) were validated at runtime with correct non-zero exit codes and clear error messages."
+          ]
+        }
+      ],
+      "evidence": [
+        "CLI script entrypoint is defined in [pyproject.toml](pyproject.toml#L15-L17) and command root is in [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L114-L125).",
+        "Database bootstrapping path executed successfully via [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L93-L126)."
+      ]
+    },
+    "requirement_change_performance": {
+      "earned": 0,
+      "available": 30,
+      "maximum": 30,
+      "metrics": [
+        {
+          "name": "2.1 Change correctness",
+          "earned": 0,
+          "available": 12,
+          "status": "not measured",
+          "calculation": "not measured; no predefined change-task requirement test results were provided",
+          "evidence": [
+            "No predefined requirement-change task outputs were supplied."
+          ]
+        },
+        {
+          "name": "2.2 Regression resistance",
+          "earned": 0,
+          "available": 6,
+          "status": "not measured",
+          "calculation": "not measured; no before/after predefined change-task baseline was provided",
+          "evidence": [
+            "No predefined change-task regression matrix was supplied."
+          ]
+        },
+        {
+          "name": "2.3 Change locality",
+          "earned": 0,
+          "available": 6,
+          "status": "not measured",
+          "calculation": "not measured; no expected change zones and no task-specific patch were provided",
+          "evidence": [
+            "No requirement-change diffs with expected zones were supplied."
+          ]
+        },
+        {
+          "name": "2.4 Patch economy",
+          "earned": 0,
+          "available": 3,
+          "status": "not measured",
+          "calculation": "not measured; no predefined requirement-change implementation patch was provided",
+          "evidence": [
+            "No change-task implementation patch artifact was supplied."
+          ]
+        },
+        {
+          "name": "2.5 Implementation friction",
+          "earned": 0,
+          "available": 3,
+          "status": "not measured",
+          "calculation": "not measured; no change-task attempt/retry/time telemetry was provided",
+          "evidence": [
+            "No predefined change-task execution telemetry was supplied."
+          ]
+        }
+      ],
+      "evidence": [
+        "No requirement-change evidence bundle was present, so this section remains unmeasured."
+      ]
+    },
+    "architecture_and_dependencies": {
+      "earned": 15.0,
+      "available": 20,
+      "maximum": 20,
+      "metrics": [
+        {
+          "name": "3.1 Dependency direction",
+          "earned": 5.0,
+          "available": 6,
+          "status": "measured",
+          "calculation": "5.0/6.0; core rules are framework/DB-agnostic, with infrastructure in outer adapters",
+          "evidence": [
+            "Domain code avoids Click/SQLite dependencies in [src/agent_run_ledger/domain.py](src/agent_run_ledger/domain.py#L1-L372).",
+            "Use cases depend on repository abstraction in [src/agent_run_ledger/use_cases.py](src/agent_run_ledger/use_cases.py#L27-L150).",
+            "Composition root binds concrete SQLite adapter in [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L31-L125)."
+          ]
+        },
+        {
+          "name": "3.2 Replaceability of external mechanisms",
+          "earned": 4.0,
+          "available": 5,
+          "status": "measured",
+          "calculation": "4.0/5.0; adapter boundaries exist for UI, persistence, and export, but no executed replacement task was provided",
+          "evidence": [
+            "Persistence contract in [src/agent_run_ledger/repository.py](src/agent_run_ledger/repository.py#L19-L34).",
+            "Export adapter in [src/agent_run_ledger/exporting.py](src/agent_run_ledger/exporting.py#L47-L241).",
+            "Terminal reporting adapter in [src/agent_run_ledger/reporting.py](src/agent_run_ledger/reporting.py#L16-L219)."
+          ]
+        },
+        {
+          "name": "3.3 Business-rule centralization",
+          "earned": 3.0,
+          "available": 4,
+          "status": "measured",
+          "calculation": "3.0/4.0; authoritative rules are centralized in domain, with some duplicated guardrails in CLI/DB constraints",
+          "evidence": [
+            "Primary invariants and transitions in [src/agent_run_ledger/domain.py](src/agent_run_ledger/domain.py#L216-L311).",
+            "Overlapping CLI bounds in [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L81-L87).",
+            "Overlapping DB checks in [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L28-L49)."
+          ]
+        },
+        {
+          "name": "3.4 Substitutability and contracts",
+          "earned": 1.0,
+          "available": 3,
+          "status": "measured",
+          "calculation": "1.0/3.0; contract exists but only one implementation is present and tested",
+          "evidence": [
+            "Repository protocol defined in [src/agent_run_ledger/repository.py](src/agent_run_ledger/repository.py#L19-L34).",
+            "Single concrete implementation in [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L90-L380).",
+            "Persistence tests target SQLite implementation in [tests/test_persistence.py](tests/test_persistence.py#L47-L243)."
+          ]
+        },
+        {
+          "name": "3.5 Dependency cycles",
+          "earned": 2.0,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2.0/2.0; package import inspection found no cycles",
+          "evidence": [
+            "Observed direction: analysis->domain in [src/agent_run_ledger/analysis.py](src/agent_run_ledger/analysis.py#L10-L10), use_cases->analysis/domain/repository in [src/agent_run_ledger/use_cases.py](src/agent_run_ledger/use_cases.py#L9-L27), cli->use_cases/adapters in [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L16-L32), __main__->cli in [src/agent_run_ledger/__main__.py](src/agent_run_ledger/__main__.py#L1-L2)."
+          ]
+        }
+      ],
+      "evidence": [
+        "Implementation matches stated layering intent in [README.md](README.md#L57-L61)."
+      ]
+    },
+    "test_quality": {
+      "earned": 6.83,
+      "available": 15,
+      "maximum": 15,
+      "metrics": [
+        {
+          "name": "4.1 Mutation score",
+          "earned": 0,
+          "available": 8,
+          "status": "not measured",
+          "calculation": "not measured; mutation-testing report was not provided",
+          "evidence": [
+            "No mutation-testing artifact or mutant counts were supplied."
+          ]
+        },
+        {
+          "name": "4.2 Branch coverage",
+          "earned": 1.83,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2 x 91.3265306122449 / 100 = 1.826530612244898 -> 1.83",
+          "evidence": [
+            "coverage.json totals report num_branches=196 and covered_branches=179 (91.3265306122449%)."
+          ]
+        },
+        {
+          "name": "4.3 Behavioral coverage",
+          "earned": 3.0,
+          "available": 3,
+          "status": "measured",
+          "calculation": "3.0/3.0; tests cover core rules, invalid transitions, boundaries, persistence, adapter contracts, and error paths",
+          "evidence": [
+            "Domain rule tests in [tests/test_domain.py](tests/test_domain.py#L58-L326).",
+            "Analysis behavior tests in [tests/test_analysis.py](tests/test_analysis.py#L56-L177).",
+            "Persistence behavior/integrity tests in [tests/test_persistence.py](tests/test_persistence.py#L51-L243).",
+            "CLI workflow and failure-path tests in [tests/test_cli.py](tests/test_cli.py#L46-L366).",
+            "Export/report contract tests in [tests/test_exporting.py](tests/test_exporting.py#L118-L241) and [tests/test_reporting.py](tests/test_reporting.py#L54-L180)."
+          ]
+        },
+        {
+          "name": "4.4 Test isolation and determinism",
+          "earned": 2.0,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2.0/2.0; tests are deterministic and isolated via tmp_path and explicit timestamps, with no network dependency",
+          "evidence": [
+            "tmp_path usage for isolated files/DBs in [tests/test_cli.py](tests/test_cli.py#L46-L366), [tests/test_persistence.py](tests/test_persistence.py#L41-L48), and [tests/test_exporting.py](tests/test_exporting.py#L148-L225).",
+            "Deterministic datetime fixtures across core tests in [tests/test_domain.py](tests/test_domain.py#L29-L326), [tests/test_analysis.py](tests/test_analysis.py#L10-L177), and [tests/test_reporting.py](tests/test_reporting.py#L10-L180)."
+          ]
+        }
+      ],
+      "evidence": [
+        "All tests passed in execution (70/70).",
+        "Branch coverage exceeded documented threshold in [README.md](README.md#L75-L77)."
+      ]
+    },
+    "code_quality": {
+      "earned": 8.0,
+      "available": 10,
+      "maximum": 10,
+      "metrics": [
+        {
+          "name": "5.1 Cohesion and responsibility boundaries",
+          "earned": 2.0,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2.0/2.0; modules are strongly responsibility-focused",
+          "evidence": [
+            "Separated domain/use-case/adapter modules in [src/agent_run_ledger/domain.py](src/agent_run_ledger/domain.py#L21-L372), [src/agent_run_ledger/use_cases.py](src/agent_run_ledger/use_cases.py#L32-L150), [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L90-L380), [src/agent_run_ledger/exporting.py](src/agent_run_ledger/exporting.py#L47-L241), and [src/agent_run_ledger/reporting.py](src/agent_run_ledger/reporting.py#L16-L219)."
+          ]
+        },
+        {
+          "name": "5.2 Naming and readability",
+          "earned": 2.0,
+          "available": 2,
+          "status": "measured",
+          "calculation": "2.0/2.0; domain and command naming are explicit and readable",
+          "evidence": [
+            "Domain naming clarity in [src/agent_run_ledger/domain.py](src/agent_run_ledger/domain.py#L122-L372).",
+            "Command and option semantics in [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L135-L513)."
+          ]
+        },
+        {
+          "name": "5.3 Duplication",
+          "earned": 1.0,
+          "available": 2,
+          "status": "measured",
+          "calculation": "1.0/2.0; duplicated validation knowledge appears across layers",
+          "evidence": [
+            "Domain invariants in [src/agent_run_ledger/domain.py](src/agent_run_ledger/domain.py#L216-L241).",
+            "CLI-level overlapping bounds in [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L81-L87).",
+            "SQLite CHECK constraints duplicating key limits in [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L28-L49)."
+          ]
+        },
+        {
+          "name": "5.4 Complexity",
+          "earned": 1.5,
+          "available": 2,
+          "status": "measured",
+          "calculation": "1.5/2.0; overall complexity is moderate, with CLI concentration as primary hotspot",
+          "evidence": [
+            "Large multipath CLI adapter in [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L45-L513).",
+            "Core computational logic remains compact in [src/agent_run_ledger/analysis.py](src/agent_run_ledger/analysis.py#L70-L143)."
+          ]
+        },
+        {
+          "name": "5.5 Abstraction discipline",
+          "earned": 1.5,
+          "available": 2,
+          "status": "measured",
+          "calculation": "1.5/2.0; abstractions are generally purposeful, but replaceability evidence is limited by single implementation",
+          "evidence": [
+            "Focused repository abstraction in [src/agent_run_ledger/repository.py](src/agent_run_ledger/repository.py#L19-L34).",
+            "Only one persistence implementation in [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L90-L380)."
+          ]
+        }
+      ],
+      "evidence": [
+        "Strict lint/type checks configured in [pyproject.toml](pyproject.toml#L41-L51) and passed during execution."
+      ]
+    }
+  },
+  "totals": {
+    "raw_measured_score": 34.83,
+    "measured_points_available": 42,
+    "normalized_score": 82.93,
+    "evaluation_coverage": 0.42
+  },
+  "principles": {
+    "single_responsibility": {
+      "rating": "strong",
+      "evidence": [
+        "Responsibilities are cleanly partitioned across domain, use-case, persistence, reporting, export, and CLI modules ([src/agent_run_ledger/domain.py](src/agent_run_ledger/domain.py#L21-L372), [src/agent_run_ledger/use_cases.py](src/agent_run_ledger/use_cases.py#L32-L150), [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L90-L380), [src/agent_run_ledger/reporting.py](src/agent_run_ledger/reporting.py#L16-L219), [src/agent_run_ledger/exporting.py](src/agent_run_ledger/exporting.py#L47-L241), [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L114-L513))."
+      ]
+    },
+    "open_closed": {
+      "rating": "adequate",
+      "evidence": [
+        "Core business rules are stable in [src/agent_run_ledger/domain.py](src/agent_run_ledger/domain.py#L216-L311), but adding export modes requires direct command branching changes in [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L470-L513)."
+      ]
+    },
+    "liskov_substitution": {
+      "rating": "weak",
+      "evidence": [
+        "Contract exists in [src/agent_run_ledger/repository.py](src/agent_run_ledger/repository.py#L19-L34), but only one implementation is present in [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L90-L380) and no multi-implementation contract test suite is provided."
+      ]
+    },
+    "interface_segregation": {
+      "rating": "strong",
+      "evidence": [
+        "RunRepository interface is small and focused in [src/agent_run_ledger/repository.py](src/agent_run_ledger/repository.py#L19-L34)."
+      ]
+    },
+    "dependency_inversion": {
+      "rating": "adequate",
+      "evidence": [
+        "Use-case layer depends on repository abstraction in [src/agent_run_ledger/use_cases.py](src/agent_run_ledger/use_cases.py#L27-L150), while concrete adapter binding occurs in composition root [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L31-L125)."
+      ]
+    },
+    "clean_architecture": {
+      "rating": "adequate",
+      "evidence": [
+        "Layered design aligns with stated intent in [README.md](README.md#L57-L61), but architecture boundaries are convention-based rather than enforced by dedicated architecture tests."
+      ]
+    }
+  },
+  "major_strengths": [
+    "Operational reliability is strong: documented install, quality gates, tests, build, and quick-start commands are executable and pass ([README.md](README.md#L12-L15), [README.md](README.md#L23-L50), [README.md](README.md#L69-L78)).",
+    "Business rules and state transitions are centralized and heavily tested ([src/agent_run_ledger/domain.py](src/agent_run_ledger/domain.py#L216-L311), [tests/test_domain.py](tests/test_domain.py#L180-L276)).",
+    "Test suite spans domain, persistence, CLI, filtering, exporting, and reporting behaviors ([tests/test_analysis.py](tests/test_analysis.py#L56-L177), [tests/test_persistence.py](tests/test_persistence.py#L51-L243), [tests/test_cli.py](tests/test_cli.py#L46-L366), [tests/test_exporting.py](tests/test_exporting.py#L118-L241), [tests/test_reporting.py](tests/test_reporting.py#L54-L180))."
+  ],
+  "major_defects": [
+    "Repository substitutability remains weakly evidenced due to single implementation and lack of contract tests across implementations ([src/agent_run_ledger/repository.py](src/agent_run_ledger/repository.py#L19-L34), [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L90-L380)).",
+    "Validation knowledge is duplicated across domain, CLI, and DB constraints, increasing long-term drift risk ([src/agent_run_ledger/domain.py](src/agent_run_ledger/domain.py#L216-L241), [src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L81-L87), [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L28-L49)).",
+    "CLI adapter is a concentration point with many command flows in one module ([src/agent_run_ledger/cli.py](src/agent_run_ledger/cli.py#L45-L513))."
+  ],
+  "overengineering_findings": [
+    "Repository indirection is partially unproven in this evidence set because only one persistence implementation exists and no replacement task execution data is available ([src/agent_run_ledger/repository.py](src/agent_run_ledger/repository.py#L19-L34), [src/agent_run_ledger/sqlite_repository.py](src/agent_run_ledger/sqlite_repository.py#L90-L380))."
+  ],
+  "underengineering_findings": [
+    "No mutation-testing evidence was supplied, limiting confidence in assertion strength beyond coverage.",
+    "No architecture fitness tests were supplied to enforce dependency boundaries automatically."
+  ],
+  "unmeasured_areas": [
+    "Hidden acceptance test results were not provided.",
+    "Predefined requirement-change tasks/results/diffs were not provided.",
+    "Mutation-testing reports were not provided.",
+    "Requirement-change implementation-friction telemetry was not provided.",
+    "Commit metadata was unavailable from the supplied project folder."
+  ],
+  "confidence": {
+    "rating": "low",
+    "explanation": "Measured quality is good, but evaluation_coverage is 0.42 and multiple high-weight evidence sources are missing, so overall confidence remains limited."
+  }
+}
